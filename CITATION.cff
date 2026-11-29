@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite the manuscript and record the Git commit of the copy you used."
+title: "The sharp growth of distinct-difference sets in a free group"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+repository-code: "https://github.com/DannyExperiments/distinct-differences-free-groups"
+doi: "10.5281/zenodo.24649936"
+preferred-citation:
+  type: article
+  title: "The sharp growth of distinct-difference sets in a free group"
+  authors:
+    - name: "DannyExperiments"
+  doi: "10.5281/zenodo.24649936"

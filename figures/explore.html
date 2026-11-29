@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recover an ordered difference</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101928;color:#f7f9ff}
+body{margin:0} main{box-sizing:border-box;max-width:1080px;padding:clamp(1.2rem,5vw,3.5rem);margin:auto}
+.kicker{color:#81ddca;font-size:.84rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(2rem,5.8vw,4rem);line-height:1.05;margin:.65rem 0 1rem}
+.intro{color:#b8c9dc;line-height:1.55;max-width:70ch}
+nav{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.5rem 0}
+button{font:inherit;padding:.5rem .9rem;border-radius:10px;background:#1e2b41;color:#fff;border:1px solid #56708d;cursor:pointer}
+button[aria-pressed=true]{background:#81ddca;color:#101928;border-color:#81ddca}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h2{font-size:clamp(1.6rem,3.4vw,2.4rem);margin:.3rem 0 1rem}
+.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+.card{border-radius:1rem;background:#1e2b41;padding:1.35rem;min-height:7rem}
+.card p{font-size:clamp(1rem,2.35vw,1.4rem);font-variant-numeric:tabular-nums;margin:.4rem 0}
+.note{line-height:1.6;color:#b8c9dc;max-width:72ch}
+a{color:#81ddca}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Distinct Differences</p>
+<h1>Recover an ordered difference</h1>
+<p class="intro">In rank two let A = aaa, B = aba and D = aBa, where B in a word denotes the inverse of b. Work modulo 113.</p>
+<nav aria-label="Guide steps" id="controls"></nav>
+<section aria-live="polite" aria-atomic="true">
+<h2 id="heading"></h2>
+<div class="columns"><div class="card" id="left"></div><div class="card" id="right"></div></div>
+<p class="note" id="note"></p>
+</section>
+<noscript><p>Open the <a href="guide.gif">animated worked example</a> to view the guide without JavaScript.</p></noscript>
+</main>
+<script>
+const stages = [{"heading": "Encode both endpoints", "left": ["X = aaa | aba | E(12)", "H(aaa) · H(aba) = 3 · 4"], "right": ["Y = aaa | aBa | E(15)", "H(aaa) · H(aBa) = 3 · 5"], "note": "The last block encodes the product of the first two labels."}, {"heading": "Cancel the common prefix", "left": ["aaa a  →  ba | E(12)", "visible suffix of X"], "right": ["aaa a  →  Ba | E(15)", "visible suffix of Y"], "note": "The reduced difference yields both suffixes. Its length also gives the cancelled depth."}, {"heading": "Subtract the visible labels", "left": ["H(B) − H(D) = 2 − 3", "Δ = −1"], "right": ["12 − 15 = −3", "product difference"], "note": "The shared leading a of the second blocks contributes equally and cancels."}, {"heading": "Recover the hidden block", "left": ["H(A) · (−1) = −3", "H(A) = 3"], "right": ["12 ÷ 3 = 4", "15 ÷ 3 = 5"], "note": "The labels recover A, B and D because the label map is injective on the retained blocks."}];
+const labels = ['Encode', 'Cancel', 'Subtract', 'Recover'];
+const controls = document.getElementById("controls");
+const buttons = labels.map((label, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.addEventListener("click", () => show(index));
+  controls.append(button);
+  return button;
+});
+function show(index) {
+  const stage = stages[index];
+  document.getElementById("heading").textContent = stage.heading;
+  document.getElementById("note").textContent = stage.note;
+  for (const side of ["left", "right"]) {
+    const lines = stage[side].map(text => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      return p;
+    });
+    document.getElementById(side).replaceChildren(...lines);
+  }
+  buttons.forEach((button, position) => button.setAttribute("aria-pressed", String(index === position)));
+}
+show(0);
+</script>
+</body>
+</html>

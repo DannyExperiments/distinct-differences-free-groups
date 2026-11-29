@@ -1,0 +1,3 @@
+'DistinctDifferences.label_append' depends on axioms: [propext, Quot.sound]
+'DistinctDifferences.erase_shared_prefix' depends on axioms: [propext, Quot.sound]
+'DistinctDifferences.recover_products' does not depend on any axioms

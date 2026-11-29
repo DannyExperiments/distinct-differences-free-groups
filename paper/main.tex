@@ -1,0 +1,63 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\title[Distinct differences in a free group]{The sharp growth of distinct-difference sets in a free group}
+\date{29 November 2026}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{7}
+\begin{document}
+\begin{abstract}
+For each fixed free rank $n\ge 2$, the maximum size of a distinct-difference configuration of diameter at most $d$ in the standard word metric is $\Theta_n((2n-1)^{d/3})$. We assign nonzero linear labels to reduced blocks and encode the product of two labels in a continuation. The encoding recovers an ordered pair at every depth of prefix cancellation.
+\end{abstract}
+\maketitle
+\section{Statement}
+Let $F_n$ have its standard free generators and word metric, and write $q=2n-1$. A set $X\subset F_n$ is a distinct-difference configuration if $x^{-1}y$ uniquely identifies the ordered pair $(x,y)$ among distinct points of $X$. Let $m(n,d)$ be the maximum such cardinality when the diameter is at most $d$. Blackburn, Smith and Stewart prove the upper bound $O_n(q^{d/3})$ and ask whether the matching constant-factor lower bound holds \cite[Theorem 2.2 and Open Problem 4.2]{source}.
+\begin{theorem}
+For each $n\ge2$, $m(n,d)\ge c_n q^{d/3}$ for some $c_n>0$ and all sufficiently large integers $d$. Consequently $m(n,d)=\Theta_n(q^{d/3})$.
+\end{theorem}
+
+\section{Nonzero linear labels}
+Fix a generator letter $a$. For $r\ge3$, let $U$ consist of length-$r$ reduced words starting and ending in $a$. Any reduced prefix of length $r-2$ starting in $a$ can be extended by a letter avoiding the inverse of its endpoint and $a^{-1}$, then by $a$. Thus $q^{r-3}\le M:=|U|\le q^{r-1}$.
+
+By Bertrand's postulate choose a prime $p$ with $4q^r<p<8q^r$. Encode the letters by distinct residues $\ell(v_i)$ in $\mathbb F_p$ with $\ell(a)\ne0$. Take independent uniform field coefficients $c_i$ and set
+\[
+ H(v)=\sum_{i=1}^r c_i\ell(v_i).
+\]
+For each $v\in U$, the nonzero coefficient of $c_1$ gives $\Pr(H(v)=0)=1/p$. Two different words differ at some position whose coefficient in $H(v)-H(w)$ is nonzero, giving collision probability $1/p$. The expected number of zero labels plus unordered collisions is $(M+\binom M2)/p<M/2$. Choose coefficients with at most this many bad events, discard zero labels, and keep one word per remaining label. Removing all but one word from a class of size $k$ deletes at most its $\binom k2$ collision count. The surviving set $V$ has $|V|\ge M/2$ and distinct nonzero labels.
+
+\section{Product continuation and recovery}
+There are $q^{r+2}\ge9q^r>p$ reduced continuations of length $r+2$ following the last letter $a$. Assign each field element $u$ a different continuation $E(u)$. For $A,B\in V$ form
+\[
+ W(A,B)=AB E(H(A)H(B)).
+\]
+Each word is reduced at both joins, has length $3r+2$, and is determined by its first two blocks. Let $X_r$ be the set of these $|V|^2$ words.
+
+For two distinct equal-length reduced words, the product of the inverse of the first and the second cancels exactly their longest common prefix. The post-cancellation suffixes begin with different letters, so no further cancellation is possible. The length of the difference determines the cancelled length $k$. Splitting the difference in half and inverting its first half recovers the two suffixes in order.
+
+Suppose the ordered differences with endpoints $W(A,B),W(C,D)$ and $W(A',B'),W(C',D')$ are equal. The shared depth satisfies $k<2r$ since the first two blocks determine each endpoint. The recovered suffixes include the entire continuation blocks, giving
+\begin{equation}
+H(A)H(B)=H(A')H(B'),\qquad H(C)H(D)=H(C')H(D').
+\label{eq:products}
+\end{equation}
+If $k\le r$, the recovered suffixes include both entire second blocks, so $B=B'$ and $D=D'$. Divide by the respective nonzero labels and use injectivity to recover $A=A'$ and $C=C'$.
+
+If $r<k<2r$, then $A=C$ and $A'=C'$. Put $j=k-r$. In each pair the two second blocks agree at every position $i\le j$. For $i>j$ the corresponding suffixes agree across pairs. Linearity on the literal positions gives
+\[
+ H(B)-H(D)=H(B')-H(D')=:\Delta .
+\]
+Since the two endpoints differ, $B\ne D$ and injectivity gives $\Delta\ne0$. Subtracting the two equalities in \eqref{eq:products} yields $H(A)\Delta=H(A')\Delta$. Cancel $\Delta$, then cancel the common nonzero label in \eqref{eq:products} to recover the second blocks. This proves the distinct-difference property.
+
+\section{Diameter and size}
+Each word has distance $3r+2$ from the identity, so the diameter is at most $6r+4$. There are at least $q^{2r-6}/4$ endpoints. For sufficiently large integer $d$ take $r=\lfloor(d-4)/6\rfloor$. Then $6r+4\le d$ and $2r-6\ge d/3-28/3$. Thus one may use $c_n=q^{-28/3}/4$. Combining with the upper bound from \cite{source} proves the theorem.
+
+\subsection*{Example at the longer cancellation depth}
+In rank two write $\bar b=b^{-1}$ and use blocks $A=aaa$, $B=aba$ and $D=a\bar b a$. Giving $a,b,\bar b$ the residues $1,2,3$ and all coordinate weights the value $1$ gives labels $3,4,5$, respectively, modulo $113$. The endpoints $W(A,B),W(A,D)$ share four letters. Their continuation labels are $12$ and $15$, and the visible portions of the second blocks give $\Delta=-1$. Subtracting the continuation labels gives $-3$. Division by $\Delta$ recovers the hidden first-block label $3$.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

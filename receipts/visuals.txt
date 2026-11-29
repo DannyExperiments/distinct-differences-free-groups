@@ -1,0 +1,1 @@
+Pillow 13.0.0. Four 1080×584 frames rendered and inspected. A fresh generation reproduced the GIF and HTML exactly. All four HTML stage handlers exercised in a local DOM harness.

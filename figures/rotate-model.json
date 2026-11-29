@@ -1,0 +1,104 @@
+{
+  "title": "A common prefix disappears from a group difference",
+  "caption": "The trie shows two different words A B E and A D F sharing the block A and a prefix of the second block. The two surviving suffixes expose the product labels H(A)H(B) and H(A)H(D). Their difference, divided by the surviving H(B)−H(D), recovers H(A).",
+  "points": [
+    [
+      "root",
+      0,
+      0,
+      0
+    ],
+    [
+      "A",
+      1,
+      0,
+      0
+    ],
+    [
+      "common",
+      2,
+      0,
+      0
+    ],
+    [
+      "B tail",
+      3,
+      -1,
+      0.3
+    ],
+    [
+      "D tail",
+      3,
+      1,
+      -0.3
+    ],
+    [
+      "E",
+      4,
+      -1,
+      1
+    ],
+    [
+      "F",
+      4,
+      1,
+      -1
+    ]
+  ],
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "axes": [
+    "Prefix depth",
+    "Branch",
+    "Schematic offset"
+  ],
+  "note": "The vertical offset separates branches on screen; it does not encode a field element.",
+  "problem": "Q3471",
+  "legend": [
+    "Cancelled common prefix",
+    "First surviving suffix",
+    "Second surviving suffix"
+  ],
+  "arrows": true,
+  "edgeGroups": [
+    0,
+    0,
+    1,
+    2,
+    1,
+    2
+  ],
+  "pointGroups": [
+    0,
+    0,
+    0,
+    1,
+    2,
+    1,
+    2
+  ]
+}

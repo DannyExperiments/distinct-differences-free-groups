@@ -1,0 +1,6 @@
+F_2, r=3: 9 words; 72 distinct ordered differences; depths [1, 4]
+F_2, r=4: 49 words; 2352 distinct ordered differences; depths [1, 2, 5, 6]
+F_2, r=5: 441 words; 194040 distinct ordered differences; depths [1, 2, 3, 6, 7, 8]
+F_3, r=4: 441 words; 194040 distinct ordered differences; depths [1, 2, 5, 6]
+F_4, r=3: 49 words; 2352 distinct ordered differences; depths [1, 4]
+392,856 ordered differences checked in total
