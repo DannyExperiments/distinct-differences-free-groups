@@ -1,3 +1,5 @@
-# Status
+# Review and publication status
 
-Private release candidate for Q3471. The complete argument, anonymous audits, partial Lean development, and local verification receipts accompany the manuscript. External peer review, remote CI and DOI deposition remain pending.
+The sharp growth of distinct-difference sets in a free group. The mathematical argument and literature search were independently reviewed within the project. The manuscript has not undergone external peer review. The scope of the Lean formalization and computational checks is recorded in the [claims matrix](CLAIMS_EVIDENCE_MATRIX.md).
+
+[Audited version 1.0.0](https://github.com/DannyExperiments/distinct-differences-free-groups/releases/tag/v1.0.0) · [Zenodo archive](https://doi.org/10.5281/zenodo.24649936)
